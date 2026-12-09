@@ -1,0 +1,72 @@
+scripts/resume_claude.sh
+
+# Scratch and temporary files
+*scratch*
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+.envrc
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtual environments
+.venv/
+venv/
+
+# Build and packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Test, coverage, and tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Logs
+*.log
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Django (migrations and app static/ folders are intentionally tracked)
+local_settings.py
+staticfiles/
+/media/
+*.mo
+*.pot
+
+# Downloaded geodata (root-level only)
+/data/
+
+# Claude Code local settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Local helper scripts
+/rc.sh
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.archive/

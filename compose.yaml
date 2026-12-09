@@ -1,0 +1,48 @@
+# Development stack: PostgreSQL with PostGIS and the TIGER geocoder, plus Python.
+# Credentials come from .env (copy env-template). See "Docker" in README.md.
+services:
+  db:
+    build: docker/db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+      TIGER_DATA_DIR: /gisdata
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql # PostgreSQL 18+ images mount here, not in data/
+      - ./data/tiger:/gisdata # TIGER downloads (data/ is in .gitignore)
+      - ./scripts:/app/scripts:ro
+    shm_size: 512mb
+    healthcheck:
+      # Over TCP: the temporary server used during first-time setup is socket-only.
+      test: pg_isready -q -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+    init: true
+    environment:
+      # Set here so they win over .env, whose host and port are for the host machine.
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

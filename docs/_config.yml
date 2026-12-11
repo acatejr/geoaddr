@@ -2,3 +2,7 @@ title: GeoAddr
 description: Geocoding and address matching with PostgreSQL and PostGIS
 theme: minima
 baseurl: /geoaddr
+
+# The theme shows each page's title, so don't also show the file's first heading.
+titles_from_headings:
+  strip_title: true

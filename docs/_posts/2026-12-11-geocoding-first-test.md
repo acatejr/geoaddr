@@ -88,7 +88,7 @@ coordinates is next.
 
 ## What it can't do yet
 
-In my [first post]({% post_url 2026-12-11-why-geoaddr %}), I used three versions of the
+In my [first post]({{ site.baseurl }}{% post_url 2026-12-11-why-geoaddr %}), I used three versions of the
 Tucson City Hall address. The geocoder handles the clean version. The messiest one,
 `255 w. alameda tucson`, returns nothing.
 

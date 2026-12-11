@@ -1,0 +1,4 @@
+title: GeoAddr
+description: Geocoding and address matching with PostgreSQL and PostGIS
+theme: minima
+baseurl: /geoaddr

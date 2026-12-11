@@ -1,6 +1,6 @@
 title: GeoAddr
 description: Geocoding and address matching with PostgreSQL and PostGIS
-theme: hacker
+theme: beauty
 baseurl: /geoaddr
 
 # The theme shows each page's title, so don't also show the file's first heading.

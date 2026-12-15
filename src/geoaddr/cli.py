@@ -14,12 +14,14 @@ def hello() -> None:
     """Print "Hello, World!" (example command)."""
     click.echo("Hello, World!")
 
+
 @cli.command()
 def migrate() -> None:
     """Run database migrations."""
-    
+
     click.echo("Running database migrations...")
     db_migrate()
+
 
 # Entry point named in pyproject.toml: [project.scripts] geoaddr = "geoaddr.cli:main"
 main = cli

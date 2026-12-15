@@ -24,3 +24,6 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "states(*codes): skip unless TIGER data is loaded for these states, e.g. states('AZ')",
+]

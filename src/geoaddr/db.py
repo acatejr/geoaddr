@@ -2,6 +2,7 @@ from geoaddr.config import get_settings
 import psycopg
 from importlib.resources import files
 
+
 def migrate() -> None:
     """Run database migrations."""
 
@@ -32,4 +33,3 @@ def migrate() -> None:
                     "INSERT INTO schema_migrations (name) VALUES (%s)", (script.name,)
                 )
             print(f"applied {script.name}")
-
